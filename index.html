@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172238">
+
+  <title>NexoDocs | Herramientas documentales</title>
+
+  <meta name="description"
+    content="NexoDocs: convertí, organizá y optimizá tus documentos desde un solo lugar.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Librerías externas para DOCX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js"></script>
+
+  <!-- PDF-lib: procesamiento local de archivos PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <!-- PDF.js: vistas previas locales de las páginas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  </script>
+
+  <!-- JavaScript principal -->
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">📄</div>
+
+        <div>
+          <strong>NexoDocs</strong>
+          <small>DOCUMENTOS INTELIGENTES</small>
+        </div>
+      </div>
+
+      <div class="nav-label">PRINCIPAL</div>
+
+      <button class="nav-btn active" data-page="inicio">
+        <span class="nav-icon">⌂</span>
+        Inicio
+      </button>
+
+      <button class="nav-btn" data-page="herramientas">
+        <span class="nav-icon">▦</span>
+        Herramientas
+      </button>
+
+      <div class="nav-label">MI CUENTA</div>
+
+      <button class="nav-btn" data-page="billetera">
+        <span class="nav-icon">◈</span>
+        Mi billetera
+      </button>
+
+      <button class="nav-btn" data-page="ajustes">
+        <span class="nav-icon">⚙</span>
+        Personalización
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="privacy">
+          🔒 <strong>Tu privacidad importa.</strong>
+          <br>
+          Tus documentos se procesan localmente cuando la herramienta lo permite.
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main">
+
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar">
+
+        <button class="btn btn-light menu-mobile" id="menuMobile">
+          ☰
+        </button>
+
+        <strong id="pageTitle">Inicio</strong>
+
+        <div class="top-actions">
+
+          <button class="wallet" data-page="billetera">
+            ◈ <span id="saldoTop">Mi billetera</span>
+          </button>
+
+          <div class="avatar">N</div>
+
+        </div>
+
+      </header>
+
+      <main class="content">
+
+        <!-- INICIO -->
+        <section class="page active" id="inicio">
+
+          <div class="hero">
+
+            <h1>Tus documentos, en un solo lugar.</h1>
+
+            <p>
+              Convertí, organizá y optimizá tus archivos con
+              herramientas sencillas y una experiencia profesional.
+            </p>
+
+            <button class="btn btn-hero" data-page="herramientas">
+              Explorar herramientas →
+            </button>
+
+          </div>
+
+          <div class="section-title">
+            <h2>Herramientas destacadas</h2>
+            <p>Empezá a trabajar con tus documentos.</p>
+          </div>
+
+          <div class="grid" id="destacadas"></div>
+
+          <div class="section-title">
+            <h2>Tu billetera</h2>
+            <p>Administrá tus créditos de conversión.</p>
+          </div>
+
+          <div class="wallet-card">
+
+            <small>Saldo disponible</small>
+
+            <h2 id="saldoInicio">No conectado</h2>
+
+            <button class="btn btn-light" data-page="billetera">
+              Ver opciones de recarga
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- HERRAMIENTAS -->
+        <section class="page" id="herramientas">
+
+          <div class="section-title">
+            <h2>Todas las herramientas</h2>
+            <p>Elegí la operación que necesitás realizar.</p>
+          </div>
+
+          <div class="grid" id="listaHerramientas"></div>
+
+        </section>
+
+        <!-- CONVERTIDOR DOCX A PDF -->
+        <section class="page" id="convertidor">
+
+          <button class="back" data-page="herramientas">
+            ← Volver a herramientas
+          </button>
+
+          <div class="panel">
+
+            <h2>Word a PDF</h2>
+
+            <p class="description">
+              Convertí tus documentos DOCX a PDF.
+            </p>
+
+            <label class="dropzone" id="zona" for="archivo">
+
+              <div class="drop-icon">☁️</div>
+
+              <strong>Arrastrá tu archivo DOCX aquí</strong>
+
+              <p>O hacé clic para seleccionarlo.</p>
+
+            </label>
+
+            <input
+              type="file"
+              id="archivo"
+              accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            >
+
+            <div class="file-info" id="fileInfo"></div>
+
+            <div class="word-export-options" id="wordExportOptions" hidden>
+              <label for="nombrePdf">Nombre del PDF</label>
+              <input id="nombrePdf" type="text" value="documento" maxlength="100" placeholder="Nombre del archivo">
+            </div>
+
+            <div class="word-actions" id="wordActions" hidden>
+              <button class="btn btn-light" id="activarEditor" type="button">✏️ Editar documento</button>
+              <button class="btn full" id="convertir" disabled>↓ Convertir directamente a PDF</button>
+            </div>
+            <button class="btn full" id="convertirEditado" type="button" hidden disabled>↓ Guardar cambios y generar PDF</button>
+
+            <div class="word-editor" id="wordEditor" hidden>
+              <div class="word-editor-heading">
+                <h3>Editor básico</h3>
+                <p>Podés corregir el texto y darle formato. No necesitás conocimientos de Word.</p>
+              </div>
+              <div class="word-toolbar" role="toolbar" aria-label="Formato de texto">
+                <button type="button" data-command="bold" title="Negrita"><strong>B</strong></button>
+                <button type="button" data-command="italic" title="Cursiva"><em>I</em></button>
+                <button type="button" data-command="underline" title="Subrayado"><u>U</u></button>
+                <span class="toolbar-separator"></span>
+                <select id="wordFontSize" aria-label="Tamaño de letra">
+                  <option value="2">Pequeño</option><option value="3" selected>Normal</option>
+                  <option value="4">Grande</option><option value="5">Muy grande</option><option value="6">Título</option>
+                </select>
+                <input id="wordTextColor" type="color" value="#202b3c" title="Color de texto" aria-label="Color de texto">
+                <span class="toolbar-separator"></span>
+                <button type="button" data-command="justifyLeft" title="Alinear a la izquierda">☰</button>
+                <button type="button" data-command="justifyCenter" title="Centrar">≡</button>
+                <button type="button" data-command="justifyRight" title="Alinear a la derecha">☷</button>
+                <button type="button" data-command="insertUnorderedList" title="Viñetas">• Lista</button>
+                <button type="button" data-command="insertOrderedList" title="Lista numerada">1. Lista</button>
+                <span class="toolbar-separator"></span>
+                <button type="button" data-command="undo" title="Deshacer">↶</button>
+                <button type="button" data-command="redo" title="Rehacer">↷</button>
+              </div>
+              <p class="word-editor-help">Hacé clic sobre el texto de la hoja para editarlo. La vista previa se actualiza sobre el documento.</p>
+            </div>
+
+            <button
+              class="btn btn-light full"
+              id="quitar"
+              type="button"
+              hidden
+            >
+              Quitar documento
+            </button>
+
+            <p id="estado" aria-live="polite">
+              Esperando documento...
+            </p>
+
+          </div>
+
+          <div class="preview" id="preview">
+
+            <h2 id="wordPreviewTitle">Documento</h2>
+
+            <div class="preview-area">
+              <div id="vista"></div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- HERRAMIENTAS PDF LOCALES -->
+        <section class="page" id="herramientaPdf">
+          <button class="back" data-page="herramientas">← Volver a herramientas</button>
+          <div class="section-title">
+            <h2 id="pdfToolTitle">Herramienta PDF</h2>
+            <p id="pdfToolDescription">Procesamiento local en tu dispositivo.</p>
+          </div>
+
+          <div class="panel pdf-tool-panel">
+            <label class="dropzone" id="pdfDropzone" for="pdfFiles">
+              <div class="drop-icon">📁</div>
+              <strong id="pdfDropTitle">Seleccioná tus archivos</strong>
+              <p id="pdfDropHint">También podés arrastrarlos hasta acá.</p>
+            </label>
+            <input type="file" id="pdfFiles" hidden multiple>
+            <div class="pdf-file-toolbar">
+              <span id="pdfFileCount" class="muted">Todavía no seleccionaste archivos.</span>
+              <button class="btn btn-light" id="pdfClear" type="button" hidden>Quitar todos</button>
+            </div>
+            <ul id="pdfFileList" class="pdf-file-list" aria-live="polite"></ul>
+            <p id="pdfOrderHelp" class="pdf-order-help" hidden>Ordená los documentos arrastrándolos o usando las flechas. En <strong>Vista previa</strong> podés revisar sus páginas antes de unirlos.</p>
+            <div class="pdf-custom-entry" id="pdfCustomEntry">
+              <button class="btn btn-light" id="pdfCustomToggle" type="button" hidden>Personalizar páginas (opcional)</button>
+              <section class="pdf-custom-panel" id="pdfCustomPanel" hidden aria-label="Selección personalizada de páginas">
+                <div class="pdf-custom-heading">
+                  <div><h3>Elegí qué páginas incluir</h3><p>Marcá o desmarcá páginas. Después podés cambiar el orden de las seleccionadas.</p></div>
+                </div>
+                <div class="pdf-page-selection-actions">
+                  <button class="btn btn-light" id="pdfSelectAllPages" type="button">Seleccionar todo</button>
+                  <button class="btn btn-light" id="pdfClearPageSelection" type="button">Quitar selección</button>
+                  <button class="btn btn-light" id="pdfDeleteUnselectedPages" type="button">Eliminar páginas no seleccionadas</button>
+                  <button class="btn btn-light" id="pdfUndoPageChange" type="button" disabled>↶ Deshacer</button>
+                </div>
+                <div class="pdf-page-delete-hint">“Eliminar páginas no seleccionadas” las quita de esta selección de trabajo. Podés recuperar el último cambio con “Deshacer”.</div>
+                <div id="pdfCustomPageGrid" class="custom-page-grid"></div>
+                <div class="pdf-page-queue">
+                  <div class="pdf-page-queue-heading"><strong>Orden del PDF final</strong><span id="pdfPageQueueCount" class="muted">0 páginas seleccionadas</span></div>
+                  <div id="pdfPageQueue" class="custom-page-queue-list"></div>
+                </div>
+              </section>
+            </div>
+            <div class="pdf-actions">
+              <button class="btn full" id="pdfProcess" type="button" disabled>Procesar y descargar PDF</button>
+            </div>
+            <p id="pdfStatus" class="pdf-status" aria-live="polite">Tus archivos se procesan en este dispositivo.</p>
+          </div>
+          <p class="privacy-note">🔒 Privacidad: los archivos se procesan localmente en tu navegador. NexoDocs no los recibe ni los almacena.</p>
+        </section>
+
+        <!-- BILLETERA -->
+        <section class="page" id="billetera">
+
+          <div class="section-title">
+            <h2>Mi billetera</h2>
+            <p>Administrá tus créditos de NexoDocs.</p>
+          </div>
+
+          <div class="wallet-card">
+
+            <small>Créditos disponibles</small>
+
+            <h2 id="saldoWallet">No conectado</h2>
+
+            <p>
+              El saldo real estará disponible al conectar el servidor.
+            </p>
+
+          </div>
+
+          <div class="section-title">
+            <h2>Paquetes de créditos</h2>
+            <p>Precios de referencia, todavía sin cobros habilitados.</p>
+          </div>
+
+          <div class="packages">
+
+            <article class="package">
+              <h3>Básico</h3>
+              <strong>50 créditos</strong>
+              <p>ARS 1.500</p>
+              <button class="btn full" disabled>Próximamente</button>
+            </article>
+
+            <article class="package">
+              <h3>Popular</h3>
+              <strong>150 créditos</strong>
+              <p>ARS 3.500</p>
+              <button class="btn full" disabled>Próximamente</button>
+            </article>
+
+            <article class="package">
+              <h3>Avanzado</h3>
+              <strong>500 créditos</strong>
+              <p>ARS 9.000</p>
+              <button class="btn full" disabled>Próximamente</button>
+            </article>
+
+          </div>
+
+          <div class="section-title">
+            <h2>Historial de movimientos</h2>
+          </div>
+
+          <div class="panel">
+            <p class="muted">
+              Todavía no hay movimientos registrados.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- PERSONALIZACIÓN -->
+        <section class="page" id="ajustes">
+
+          <div class="section-title">
+            <h2>Personalización</h2>
+            <p>Configurá la apariencia de la plataforma.</p>
+          </div>
+
+          <div class="setting">
+
+            <h3>Color principal</h3>
+
+            <p class="muted">
+              Elegí el color de identidad de NexoDocs.
+            </p>
+
+            <div class="color-options">
+
+              <button class="color-dot" data-color="#5268db"
+                style="background:#5268db" aria-label="Azul"></button>
+
+              <button class="color-dot" data-color="#7546cf"
+                style="background:#7546cf" aria-label="Violeta"></button>
+
+              <button class="color-dot" data-color="#078b83"
+                style="background:#078b83" aria-label="Verde"></button>
+
+              <button class="color-dot" data-color="#db7046"
+                style="background:#db7046" aria-label="Naranja"></button>
+
+              <button class="color-dot" data-color="#263746"
+                style="background:#263746" aria-label="Gris"></button>
+
+            </div>
+
+          </div>
+
+          <div class="setting">
+
+            <h3>Apariencia</h3>
+
+            <p class="muted">
+              Cambiá entre modo claro y oscuro.
+            </p>
+
+            <button class="btn" id="tema">
+              Cambiar a modo oscuro
+            </button>
+
+            <button class="btn btn-light" id="restablecer">
+              Restablecer colores
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- HERRAMIENTAS EN DESARROLLO -->
+        <section class="page" id="proximamente">
+
+          <button class="back" data-page="herramientas">
+            ← Volver
+          </button>
+
+          <div class="panel">
+
+            <h2 id="proximoTitulo">Próximamente</h2>
+
+            <p id="proximoDescripcion" class="muted">
+              Esta herramienta está en desarrollo.
+            </p>
+
+            <span class="status soon">En desarrollo</span>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      <footer>
+        © 2026 NexoDocs · Plataforma de herramientas documentales.
+      </footer>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
