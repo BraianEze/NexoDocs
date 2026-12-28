@@ -12,6 +12,12 @@ const imageSettings = file => {
   return state.settings.get(key);
 };
 function formatSize(bytes) { return bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`; }
+function formatTotalSize(bytes) {
+  if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toFixed(2)} GB`;
+  if (bytes >= 1024 ** 2) return `${(bytes / 1024 ** 2).toFixed(2)} MB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${bytes} B`;
+}
 function setStatus(message, type = "") { el.status.textContent = message; el.status.className = `pdf-status ${type}`.trim(); }
 function getConfig(mode) {
   if (mode === "jpgpdf") return { title: "Imágenes a PDF", description: "Visualizá, editá y ordená tus imágenes antes de crear el PDF.", accept: "image/jpeg,image/png,.jpg,.jpeg,.png", multiple: true, processLabel: "Crear y descargar PDF", empty: "Seleccioná imágenes JPG o PNG" };
@@ -28,6 +34,7 @@ function moveFile(index, target) {
 function updateList() {
   el.list.replaceChildren();
   const config = getConfig(state.mode);
+  updateFileSummary();
   el.count.textContent = state.files.length ? (state.mode === "unir" ? `${state.files.length} documento(s) agregado(s)` : `${state.files.length} archivo(s) seleccionado(s)`) : "Todavía no seleccionaste archivos.";
   el.clear.hidden = state.files.length === 0;
   el.process.disabled = state.busy || state.loadingPages || state.files.length === 0 || (state.mode === "unir" && state.files.length < 2 && !state.customPages);
@@ -73,6 +80,13 @@ function updateList() {
     if (state.files.length === 1 && !state.customPages) setStatus("Agregá al menos otro PDF para poder unirlos, o personalizá las páginas.");
   }
   if (state.mode === "jpgpdf") { updateSelectionToolbar(); renderEditor(); }
+}
+function updateFileSummary() {
+  if (!el.summaryCount || !el.summarySize) return;
+  const count = state.files.length;
+  const totalBytes = state.files.reduce((total, file) => total + file.size, 0);
+  el.summaryCount.textContent = `${count} ${count === 1 ? "archivo seleccionado" : "archivos seleccionados"}`;
+  el.summarySize.textContent = formatTotalSize(totalBytes);
 }
 function updateSelectionToolbar() {
   if (!el.selectionToolbar) return;
@@ -512,7 +526,7 @@ function setMode(mode) {
 }
 export function iniciarHerramientasPdf(mode) {
   if (!el.input) {
-    el.input = byId("pdfFiles"); el.zone = byId("pdfDropzone"); el.title = byId("pdfToolTitle"); el.description = byId("pdfToolDescription"); el.dropTitle = byId("pdfDropTitle"); el.dropHint = byId("pdfDropHint"); el.count = byId("pdfFileCount"); el.list = byId("pdfFileList"); el.clear = byId("pdfClear"); el.process = byId("pdfProcess"); el.status = byId("pdfStatus");
+    el.input = byId("pdfFiles"); el.zone = byId("pdfDropzone"); el.title = byId("pdfToolTitle"); el.description = byId("pdfToolDescription"); el.dropTitle = byId("pdfDropTitle"); el.dropHint = byId("pdfDropHint"); el.count = byId("pdfFileCount"); el.list = byId("pdfFileList"); el.clear = byId("pdfClear"); el.process = byId("pdfProcess"); el.status = byId("pdfStatus"); el.summaryCount = byId("pdfSummaryCount"); el.summarySize = byId("pdfSummarySize");
     el.customToggle = byId("pdfCustomToggle"); el.customPanel = byId("pdfCustomPanel"); el.customPageGrid = byId("pdfCustomPageGrid"); el.pageQueue = byId("pdfPageQueue"); el.pageQueueCount = byId("pdfPageQueueCount");
     el.pageSelectAll = byId("pdfSelectAllPages"); el.pageClearSelection = byId("pdfClearPageSelection"); el.pageDelete = byId("pdfDeleteUnselectedPages"); el.pageUndo = byId("pdfUndoPageChange");
     el.customToggle?.addEventListener("click", toggleCustomPages);

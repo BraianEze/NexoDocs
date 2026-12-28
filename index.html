@@ -81,6 +81,8 @@
 
     </aside>
 
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Cerrar menú" tabindex="-1"></button>
+
     <!-- CONTENIDO PRINCIPAL -->
     <div class="main">
 
@@ -209,10 +211,19 @@
 
             <div class="word-editor" id="wordEditor" hidden>
               <div class="word-editor-heading">
-                <h3>Editor básico</h3>
-                <p>Podés corregir el texto y darle formato. No necesitás conocimientos de Word.</p>
+                <div>
+                  <h3>Editor básico</h3>
+                  <p>Podés corregir el texto y darle formato. No necesitás conocimientos de Word.</p>
+                </div>
+                <button type="button" class="word-editor-toggle" id="wordEditorToggle" aria-expanded="true" aria-controls="wordToolbar">Minimizar</button>
               </div>
-              <div class="word-toolbar" role="toolbar" aria-label="Formato de texto">
+              <div class="word-toolbar" id="wordToolbar" role="toolbar" aria-label="Formato de texto">
+                <div class="word-zoom-controls" role="group" aria-label="Zoom del documento">
+                  <button type="button" id="wordZoomOut" title="Reducir zoom" aria-label="Reducir zoom">−</button>
+                  <output id="wordZoomValue" aria-live="polite">100%</output>
+                  <button type="button" id="wordZoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                </div>
+                <span class="toolbar-separator"></span>
                 <button type="button" data-command="bold" title="Negrita"><strong>B</strong></button>
                 <button type="button" data-command="italic" title="Cursiva"><em>I</em></button>
                 <button type="button" data-command="underline" title="Subrayado"><u>U</u></button>
@@ -277,6 +288,10 @@
               <p id="pdfDropHint">También podés arrastrarlos hasta acá.</p>
             </label>
             <input type="file" id="pdfFiles" hidden multiple>
+            <section class="file-summary" id="pdfFileSummary" aria-live="polite" aria-label="Resumen de archivos seleccionados">
+              <span class="file-summary-count" id="pdfSummaryCount">0 archivos seleccionados</span>
+              <span class="file-summary-size">Peso total: <strong id="pdfSummarySize">0 B</strong></span>
+            </section>
             <div class="pdf-file-toolbar">
               <span id="pdfFileCount" class="muted">Todavía no seleccionaste archivos.</span>
               <button class="btn btn-light" id="pdfClear" type="button" hidden>Quitar todos</button>

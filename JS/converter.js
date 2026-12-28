@@ -4,6 +4,7 @@ let nombreDocumento = "";
 let documentoCargado = false;
 let modoEdicion = false;
 let seleccionEdicion = null;
+let zoomDocumento = 1;
 
 const elementos = {
   archivo: document.getElementById("archivo"),
@@ -23,6 +24,10 @@ const elementos = {
   fileInfo: document.getElementById("fileInfo"),
   preview: document.getElementById("preview")
 };
+elementos.zoomMenos = document.getElementById("wordZoomOut");
+elementos.zoomMas = document.getElementById("wordZoomIn");
+elementos.zoomValor = document.getElementById("wordZoomValue");
+elementos.editorToggle = document.getElementById("wordEditorToggle");
 
 function mostrarEstado(texto, tipo = "") {
   elementos.estado.textContent = texto;
@@ -56,6 +61,7 @@ function limpiarDocumento() {
   documentoCargado = false;
   nombreDocumento = "";
   modoEdicion = false;
+  zoomDocumento = 1;
 
   elementos.archivo.value = "";
   elementos.vista.innerHTML = "";
@@ -69,7 +75,20 @@ function limpiarDocumento() {
   elementos.quitar.hidden = true;
   elementos.fileInfo.style.display = "none";
   elementos.preview.style.display = "none";
+  actualizarZoom();
   mostrarEstado("Esperando documento...");
+}
+
+function actualizarZoom() {
+  if (!elementos.vista || !elementos.zoomValor) return;
+  elementos.zoomValor.value = `${Math.round(zoomDocumento * 100)}%`;
+  elementos.zoomValor.textContent = elementos.zoomValor.value;
+  elementos.vista.style.zoom = String(zoomDocumento);
+}
+
+function cambiarZoom(delta) {
+  zoomDocumento = Math.min(1.5, Math.max(0.6, Math.round((zoomDocumento + delta) * 100) / 100));
+  actualizarZoom();
 }
 
 function formatearPeso(bytes) {
@@ -204,6 +223,14 @@ function ejecutarFormato(comando, valor = null) {
 
 export function iniciarConvertidor() {
   const { archivo, zona, convertir, convertirEditado, activarEditor, quitar } = elementos;
+  elementos.zoomMenos.addEventListener("click", () => cambiarZoom(-0.1));
+  elementos.zoomMas.addEventListener("click", () => cambiarZoom(0.1));
+  elementos.editorToggle.addEventListener("click", () => {
+    const minimizado = elementos.editor.classList.toggle("collapsed");
+    elementos.editorToggle.textContent = minimizado ? "Expandir" : "Minimizar";
+    elementos.editorToggle.setAttribute("aria-expanded", String(!minimizado));
+  });
+  actualizarZoom();
 
   // La barra de edición vive junto a la hoja, no en un panel separado.
   const areaVista = elementos.preview.querySelector(".preview-area");

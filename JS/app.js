@@ -136,11 +136,27 @@ function configurarNavegacion() {
   });
 
   const menu = document.getElementById("menuMobile");
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebarBackdrop");
 
   menu.addEventListener("click", () => {
+    const abierto = sidebar.classList.toggle("open");
+    backdrop.classList.toggle("visible", abierto);
+    menu.setAttribute("aria-expanded", String(abierto));
+  });
 
-    document.getElementById("sidebar").classList.toggle("open");
+  backdrop.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    backdrop.classList.remove("visible");
+    menu.setAttribute("aria-expanded", "false");
+  });
 
+  document.querySelectorAll(".sidebar [data-page]").forEach(boton => {
+    boton.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("visible");
+      menu.setAttribute("aria-expanded", "false");
+    });
   });
 
 }

@@ -158,6 +158,8 @@ button:disabled {
   display: none;
 }
 
+.sidebar-backdrop { display:none; }
+
 .top-actions {
   display: flex;
   align-items: center;
@@ -599,17 +601,36 @@ footer {
 }
 
 @media(max-width:680px) {
+  .sidebar-backdrop {
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:99;
+    border:0;
+    padding:0;
+    background:rgba(12,20,35,.48);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease, visibility .25s ease;
+  }
+  .sidebar-backdrop.visible { opacity:1; visibility:visible; }
   .sidebar {
     position: fixed;
-    left: -260px;
+    left: 0;
     top: 0;
     bottom: 0;
-    z-index: 10;
+    z-index: 100;
     width: 250px;
+    max-width: calc(100vw - 48px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    box-shadow: 12px 0 30px rgba(10, 20, 40, .2);
+    transition: transform .25s ease, visibility .25s ease;
   }
 
   .sidebar.open {
-    left: 0;
+    transform: translateX(0);
+    visibility: visible;
   }
 
   .menu-mobile {
@@ -725,6 +746,10 @@ footer {
 
 /* HERRAMIENTAS PDF LOCALES */
 .pdf-tool-panel { max-width: 900px; }
+.file-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:var(--bg); color:var(--muted); font-size:13px; }
+.file-summary-count { font-weight:600; color:var(--text); }
+.file-summary-size { text-align:right; }
+.file-summary-size strong { color:var(--primary); font-variant-numeric:tabular-nums; }
 .pdf-file-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 10px; }
 .pdf-file-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
 .pdf-file-item { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
@@ -739,6 +764,8 @@ footer {
 .pdf-status.error { color:#c43d4b; }
 .privacy-note { color:var(--muted); font-size:13px; margin:14px 0; }
 @media(max-width:600px) {
+  .file-summary { align-items:flex-start; flex-direction:column; gap:4px; padding:10px 12px; }
+  .file-summary-size { text-align:left; }
   .pdf-file-item { align-items:flex-start; flex-direction:column; }
   .pdf-file-controls { width:100%; }
   .pdf-file-controls .btn { flex:1; }
@@ -812,12 +839,20 @@ footer {
 .word-export-options label { font-size:13px; font-weight:600; color:var(--text); }
 .word-export-options input { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); font:inherit; }
 .word-actions { display:grid; gap:10px; margin-top:12px; }
-.word-editor { margin:0 0 14px; padding:12px; border:1px solid var(--border); border-radius:13px; background:var(--surface); }
+.word-editor { position:sticky; top:8px; z-index:20; margin:0 0 14px; padding:12px; border:1px solid var(--border); border-radius:13px; background:var(--surface); box-shadow:0 5px 18px rgba(20,30,50,.1); }
 .word-editor-heading h3 { margin:0 0 5px; font-size:16px; }
 .word-editor-heading p,.word-editor-help { margin:0 0 12px; color:var(--muted); font-size:13px; }
+.word-editor-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.word-editor-heading p { margin-bottom:8px; }
+.word-editor-toggle { flex:0 0 auto; min-height:38px; padding:7px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--primary); font-weight:600; }
+.word-editor.collapsed .word-editor-heading p,.word-editor.collapsed .word-toolbar,.word-editor.collapsed .word-editor-help { display:none; }
+.word-editor.collapsed { padding:8px 12px; }
 .word-toolbar { position:sticky; top:8px; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:9px; border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:0 3px 12px rgba(20,30,50,.08); }
 .word-toolbar button { min-width:35px; min-height:35px; padding:6px 9px; border:1px solid var(--border); border-radius:7px; background:var(--surface); color:var(--text); cursor:pointer; }
 .word-toolbar button:hover { border-color:var(--primary); }
+.word-zoom-controls { display:flex; align-items:center; gap:5px; padding-right:4px; }
+.word-zoom-controls button { min-width:38px; min-height:38px; font-size:20px; line-height:1; }
+.word-zoom-controls output { min-width:48px; text-align:center; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
 .word-toolbar select { min-height:35px; max-width:130px; border:1px solid var(--border); border-radius:7px; padding:5px; background:var(--surface); color:var(--text); }
 .word-toolbar input[type="color"] { width:37px; height:35px; padding:3px; border:1px solid var(--border); border-radius:7px; background:var(--surface); cursor:pointer; }
 .toolbar-separator { width:1px; height:25px; background:var(--border); margin:0 3px; }
@@ -836,9 +871,34 @@ footer {
   .word-toolbar button { min-width:32px; }
 }
 
+@media (max-width:680px) {
+  #convertidor .panel { padding:18px 14px; }
+  #convertidor .preview-area {
+    padding:8px;
+    max-height:calc(100vh - 180px);
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  #convertidor #vista .docx-wrapper {
+    width:max-content !important;
+    min-width:0 !important;
+    padding:0 !important;
+    align-items:flex-start !important;
+  }
+  #convertidor #vista section.docx {
+    flex:0 0 auto !important;
+    margin:0 0 12px !important;
+  }
+  #convertidor .word-editor { top:8px; }
+  #convertidor .word-editor-heading { gap:8px; }
+  #convertidor .word-editor-heading h3 { font-size:14px; }
+  #convertidor .word-editor-toggle { min-height:40px; padding:7px 10px; }
+}
+
 @media print {
   .word-editor, .word-export-options, .word-actions, #convertirEditado { display:none !important; }
   #vista section.docx.docx-editable { outline:none !important; }
+  #vista { zoom:1 !important; }
 }
 .word-actions[hidden], .word-export-options[hidden], .word-editor[hidden], #convertirEditado[hidden] { display:none !important; }
 
@@ -861,11 +921,19 @@ footer {
 .merge-modal-canvas { display:block; max-width:100%; max-height:72vh; width:auto !important; height:auto !important; margin:auto; object-fit:contain; }
 .merge-preview-navigation { display:flex; align-items:center; justify-content:center; gap:16px; color:var(--muted); font-size:13px; }
 @media(max-width:600px) {
+  #herramientaPdf .pdf-tool-panel { padding:18px 14px; }
+  #herramientaPdf .pdf-file-toolbar { flex-wrap:wrap; width:100%; }
+  #herramientaPdf .pdf-file-toolbar #pdfFileCount { min-width:0; overflow-wrap:anywhere; }
+  #herramientaPdf .pdf-file-controls .btn { min-height:44px; }
+  #herramientaPdf .pdf-page-selection-actions { display:grid; grid-template-columns:1fr; }
+  #herramientaPdf .pdf-page-selection-actions .btn { min-height:44px; }
   #herramientaPdf .pdf-file-item { align-items:flex-start; }
   #herramientaPdf .pdf-file-controls { width:100%; }
   #herramientaPdf .pdf-file-controls .btn { flex:1; }
   .merge-modal-dialog { padding:12px; }
+  .merge-modal-dialog { width:100%; max-height:calc(100vh - 20px); overflow:auto; }
   .merge-preview-navigation { gap:8px; }
+  .merge-preview-navigation { flex-wrap:wrap; }
   .merge-preview-navigation .btn { padding:9px 10px; font-size:12px; }
 }
 
@@ -893,7 +961,7 @@ footer {
  .pdf-custom-panel { padding:12px; }
  .custom-page-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .pdf-page-queue-heading { align-items:flex-start; flex-direction:column; }
- .custom-page-order-item { align-items:flex-start; }
+ .custom-page-order-item { align-items:flex-start; flex-wrap:wrap; }
 }
 
 
@@ -906,6 +974,7 @@ footer {
 .custom-page-order-item .pdf-file-controls { flex-wrap:wrap; }
 @media(max-width:600px) {
  .pdf-page-selection-actions { display:grid; grid-template-columns:1fr 1fr; }
- .pdf-page-selection-actions .btn { min-height:38px; }
+ .pdf-page-selection-actions { grid-template-columns:1fr; }
+ .pdf-page-selection-actions .btn { min-height:44px; }
  .custom-page-order-item .pdf-file-controls { width:100%; }
 }
