@@ -30,10 +30,11 @@ export const herramientas = [
   {
     id: "pdfjpg",
     icon: "🌄",
-    nombre: "PDF a JPG",
-    descripcion: "Extraé páginas como imágenes.",
+    nombre: "PDF a Imagen",
+    descripcion: "Convertí páginas de un PDF en imágenes JPG, PNG o WebP.",
     creditos: 1,
-    activo: false
+    activo: true,
+    pagina: "pdfAJpg"
   },
   {
     id: "excel",

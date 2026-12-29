@@ -331,6 +331,69 @@
           </div>
         </section>
 
+        <!-- PDF A IMAGEN -->
+        <section class="page" id="pdfAJpg">
+          <button class="back" data-page="herramientas">← Volver a herramientas</button>
+          <div class="section-title">
+            <h2>PDF a Imagen</h2>
+            <p>Convertí todas las páginas o elegí cuáles descargar como imágenes JPG.</p>
+          </div>
+          <div class="panel pdf-to-jpg-panel">
+            <label class="dropzone" id="pdfJpgDropzone" for="pdfJpgFile">
+              <div class="drop-icon">🌄</div>
+              <strong>Seleccioná un archivo PDF</strong>
+              <p>El archivo se procesa localmente en tu navegador.</p>
+            </label>
+            <input id="pdfJpgFile" type="file" accept="application/pdf,.pdf" hidden>
+            <p id="pdfJpgFileInfo" class="pdf-word-file-info" hidden></p>
+            <div id="pdfJpgFileActions" class="pdf-word-file-actions" hidden>
+              <button class="btn btn-light" id="pdfJpgReplace" type="button">Cambiar archivo</button>
+              <button class="btn btn-light" id="pdfJpgRemove" type="button">Quitar archivo</button>
+            </div>
+            <section id="pdfJpgPreview" class="pdf-jpg-preview" hidden aria-label="Vista previa y selección de páginas">
+              <div class="pdf-jpg-heading">
+                <div><h3>Vista previa</h3><p id="pdfJpgSelectionSummary" aria-live="polite"></p></div>
+                <div class="pdf-jpg-actions">
+                  <button class="btn btn-light" id="pdfJpgSelectAll" type="button">Seleccionar todas</button>
+                  <button class="btn btn-light" id="pdfJpgSelectNone" type="button">Quitar selección</button>
+                </div>
+              </div>
+              <div class="pdf-jpg-range">
+                <label for="pdfJpgPageRange">Páginas a convertir</label>
+                <div><input id="pdfJpgPageRange" type="text" placeholder="Ej.: 1-3, 6" aria-describedby="pdfJpgRangeHelp"><button class="btn btn-light" id="pdfJpgApplyRange" type="button">Aplicar</button></div>
+                <small id="pdfJpgRangeHelp">Dejá vacío para incluir todas las páginas o escribí «ninguna» para vaciar la selección.</small>
+              </div>
+              <div id="pdfJpgViewer" class="pdf-jpg-viewer" role="group" tabindex="0" aria-label="Vista previa. Usá las flechas para cambiar de página y más o menos para ajustar el zoom.">
+                <button class="btn btn-light" id="pdfJpgPrev" type="button" aria-label="Página anterior">←</button>
+                <div class="pdf-jpg-canvas-wrap"><div id="pdfJpgCanvasStage" class="pdf-jpg-canvas-stage"><canvas id="pdfJpgCanvas" aria-label="Página PDF actual"></canvas><div id="pdfJpgCropSelection" class="pdf-jpg-crop-selection" hidden></div></div></div>
+                <button class="btn btn-light" id="pdfJpgNext" type="button" aria-label="Página siguiente">→</button>
+              </div>
+              <div class="pdf-jpg-page-controls">
+                <span id="pdfJpgPageLabel" aria-live="polite"></span>
+                <label><input id="pdfJpgIncludePage" type="checkbox"> Incluir esta página</label>
+                <div class="pdf-jpg-zoom"><button class="btn btn-light" id="pdfJpgZoomOut" type="button" aria-label="Alejar vista previa">−</button><output id="pdfJpgZoomValue">100%</output><button class="btn btn-light" id="pdfJpgZoomIn" type="button" aria-label="Acercar vista previa">+</button></div>
+              </div>
+              <div class="pdf-jpg-crop-toolbar">
+                <button class="btn btn-light" id="pdfJpgCropToggle" type="button" aria-pressed="false">Recortar márgenes</button>
+                <button class="btn btn-light" id="pdfJpgCropClear" type="button">Quitar recorte de esta página</button>
+                <button class="btn btn-light" id="pdfJpgCropApplyAll" type="button">Aplicar recorte a páginas seleccionadas</button>
+                <small id="pdfJpgCropHint">El recorte actual solo se aplica a la exportación; el PDF original no cambia.</small>
+              </div>
+              <div class="pdf-jpg-options">
+                <label for="pdfJpgFormat">Formato de imagen</label>
+                <select id="pdfJpgFormat"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select>
+                <label for="pdfJpgScale">Resolución de imagen</label>
+                <select id="pdfJpgScale"><option value="1">Estándar · 72 dpi aprox.</option><option value="1.5">Alta · 108 dpi aprox.</option><option value="2">Muy alta · 144 dpi aprox.</option></select>
+                <div id="pdfJpgQualityControl" class="pdf-jpg-quality-control"><label for="pdfJpgQuality">Calidad <output id="pdfJpgQualityValue">85%</output></label><input id="pdfJpgQuality" type="range" min="55" max="95" step="5" value="85"></div>
+              </div>
+            </section>
+            <button class="btn full" id="pdfJpgConvert" type="button" disabled>Convertir y descargar imágenes</button>
+            <progress id="pdfJpgProgress" class="pdf-word-progress" max="100" value="0" hidden aria-label="Progreso de conversión"></progress>
+            <p id="pdfJpgStatus" class="pdf-status" aria-live="polite">Esperando un documento PDF.</p>
+            <p class="pdf-word-note">Podés exportar como JPG, PNG o WebP. Si elegís varias páginas, se descargan juntas en un archivo ZIP. La calidad se ajusta en JPG y WebP; una resolución mayor conserva más detalle pero genera archivos más pesados. En páginas excepcionalmente grandes puede reducirse para cuidar la memoria del dispositivo. Los recortes solo se aplican a las imágenes exportadas; el PDF original permanece intacto. NexoDocs no almacena ni recibe el documento.</p>
+          </div>
+        </section>
+
         <!-- HERRAMIENTAS PDF LOCALES -->
         <section class="page" id="herramientaPdf">
           <button class="back" data-page="herramientas">← Volver a herramientas</button>

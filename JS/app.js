@@ -10,6 +10,7 @@ import {
 
 import { iniciarHerramientasPdf } from "./pdf-tools.js";
 import { iniciarPdfAWord, actualizarVisibilidadPdfAWord } from "./pdf-to-word.js";
+import { iniciarPdfAJpg, actualizarVisibilidadPdfAJpg } from "./pdf-to-jpg.js";
 
 /* =================================
    NAVEGACIÓN
@@ -20,6 +21,7 @@ const paginas = {
   herramientas: "Herramientas",
   convertidor: "Word a PDF",
   pdfAWord: "PDF a Word",
+  pdfAJpg: "PDF a Imagen",
   herramientaPdf: "Herramientas PDF",
   billetera: "Mi billetera",
   ajustes: "Personalización",
@@ -39,6 +41,9 @@ export function irPagina(id) {
   destino.classList.add("active");
   actualizarVisibilidadPdfAWord(id === "pdfAWord").catch(error => {
     console.error("No se pudieron actualizar los recursos de PDF a Word:", error);
+  });
+  actualizarVisibilidadPdfAJpg(id === "pdfAJpg").catch(error => {
+    console.error("No se pudieron actualizar los recursos de PDF a Imagen:", error);
   });
 
   document.getElementById("pageTitle").textContent =
@@ -104,6 +109,8 @@ function configurarHerramientas() {
         irPagina("convertidor");
       } else if (herramienta.pagina === "pdfAWord") {
         irPagina("pdfAWord");
+      } else if (herramienta.pagina === "pdfAJpg") {
+        irPagina("pdfAJpg");
       } else {
         iniciarHerramientasPdf(herramienta.pagina);
         irPagina("herramientaPdf");
@@ -319,6 +326,7 @@ function iniciarAplicacion() {
 
   iniciarHerramientasPdf();
   iniciarPdfAWord();
+  iniciarPdfAJpg();
 
   console.log("NexoDocs iniciado correctamente.");
 
