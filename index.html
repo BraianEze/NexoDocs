@@ -273,6 +273,34 @@
 
         </section>
 
+        <!-- PDF A WORD -->
+        <section class="page" id="pdfAWord">
+          <button class="back" data-page="herramientas">← Volver a herramientas</button>
+          <div class="section-title">
+            <h2>PDF a Word</h2>
+            <p>Extraé el texto del PDF y descargalo como documento DOCX editable.</p>
+          </div>
+          <div class="panel pdf-to-word-panel">
+            <label class="dropzone" id="pdfWordDropzone" for="pdfWordFile">
+              <div class="drop-icon">📄</div>
+              <strong>Seleccioná un archivo PDF</strong>
+              <p>La extracción se realiza localmente en tu navegador.</p>
+            </label>
+            <input id="pdfWordFile" type="file" accept="application/pdf,.pdf" hidden>
+            <p id="pdfWordFileInfo" class="pdf-word-file-info" hidden></p>
+            <div class="pdf-word-editor" id="pdfWordEditor" hidden>
+              <div class="word-editor-heading">
+                <div><h3>Texto extraído</h3><p>Revisá y corregí el contenido antes de crear el DOCX.</p></div>
+              </div>
+              <label for="pdfWordText">Contenido editable</label>
+              <textarea id="pdfWordText" rows="14" spellcheck="true" placeholder="El texto extraído aparecerá aquí"></textarea>
+            </div>
+            <button class="btn full" id="pdfWordConvert" type="button" disabled>Convertir y descargar DOCX</button>
+            <p id="pdfWordStatus" class="pdf-status" aria-live="polite">Esperando un documento PDF.</p>
+            <p class="pdf-word-note">NexoDocs puede extraer texto guardado en el PDF o intentar reconocerlo en páginas escaneadas mediante OCR. Las imágenes con texto pueden generar errores de reconocimiento; para evitar errores, recomendamos insertar esas imágenes manualmente en Word. El OCR puede tardar y variar según la calidad, orientación e idioma del escaneo. El diseño, las imágenes y las tablas no se reconstruyen fielmente.</p>
+          </div>
+        </section>
+
         <!-- HERRAMIENTAS PDF LOCALES -->
         <section class="page" id="herramientaPdf">
           <button class="back" data-page="herramientas">← Volver a herramientas</button>

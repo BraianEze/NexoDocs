@@ -13,9 +13,10 @@ export const herramientas = [
     id: "pdfword",
     icon: "📝",
     nombre: "PDF a Word",
-    descripcion: "Transformá PDF en documentos editables.",
+    descripcion: "Extraé el texto de un PDF y guardalo como Word editable.",
     creditos: 2,
-    activo: false
+    activo: true,
+    pagina: "pdfAWord"
   },
   {
     id: "jpgpdf",

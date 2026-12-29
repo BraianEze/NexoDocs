@@ -746,6 +746,14 @@ footer {
 
 /* HERRAMIENTAS PDF LOCALES */
 .pdf-tool-panel { max-width: 900px; }
+.pdf-to-word-panel { max-width: 760px; }
+.pdf-word-file-info { margin:14px 0 0; padding:12px; border-radius:10px; background:var(--bg); color:var(--text); overflow-wrap:anywhere; }
+.pdf-word-note { margin:14px 0 0; color:var(--muted); font-size:13px; line-height:1.55; }
+.pdf-word-editor { margin-top:18px; padding:16px; border:1px solid var(--border); border-radius:13px; background:var(--bg); }
+.pdf-word-editor[hidden] { display:none; }
+.pdf-word-editor label { display:block; margin:10px 0 7px; font-size:13px; font-weight:600; }
+.pdf-word-editor textarea { display:block; width:100%; min-height:220px; resize:vertical; padding:12px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); font:inherit; line-height:1.55; }
+.pdf-word-editor textarea:focus { outline:2px solid color-mix(in srgb,var(--primary) 40%,transparent); outline-offset:1px; }
 .file-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:var(--bg); color:var(--muted); font-size:13px; }
 .file-summary-count { font-weight:600; color:var(--text); }
 .file-summary-size { text-align:right; }
@@ -977,4 +985,50 @@ footer {
  .pdf-page-selection-actions { grid-template-columns:1fr; }
  .pdf-page-selection-actions .btn { min-height:44px; }
  .custom-page-order-item .pdf-file-controls { width:100%; }
+}
+
+/* Pulido visual de la barra del editor DOCX */
+.word-editor {
+  padding:11px 12px;
+  border-color:color-mix(in srgb,var(--primary) 18%,var(--border));
+  border-radius:14px;
+  box-shadow:0 4px 16px rgba(30,45,75,.08);
+}
+.word-editor-heading h3 { font-size:15px; letter-spacing:.01em; }
+.word-editor-toggle {
+  min-height:38px;
+  padding:6px 11px;
+  border-color:color-mix(in srgb,var(--primary) 24%,var(--border));
+  border-radius:9px;
+  background:color-mix(in srgb,var(--primary) 6%,var(--surface));
+  font-size:12px;
+}
+.word-editor-toggle:hover { background:color-mix(in srgb,var(--primary) 12%,var(--surface)); }
+.word-toolbar { gap:7px; padding:8px; border-radius:11px; box-shadow:0 2px 8px rgba(20,30,50,.05); }
+.word-toolbar button {
+  min-width:38px;
+  min-height:38px;
+  border-color:transparent;
+  border-radius:8px;
+  background:var(--bg);
+}
+.word-toolbar button:hover {
+  border-color:color-mix(in srgb,var(--primary) 38%,var(--border));
+  background:color-mix(in srgb,var(--primary) 7%,var(--surface));
+}
+.word-zoom-controls { gap:4px; padding:2px 5px; border:1px solid var(--border); border-radius:9px; background:var(--bg); }
+.word-zoom-controls button { min-width:34px; min-height:34px; background:var(--surface); }
+.word-zoom-controls output { font-weight:700; }
+.word-toolbar select,.word-toolbar input[type="color"] { border-radius:8px; background:var(--bg); }
+.word-editor.collapsed .word-editor-heading p,.word-editor.collapsed .word-editor-help { display:none; }
+.word-editor.collapsed { padding:7px 10px; }
+.word-editor.collapsed .word-toolbar { margin-top:5px; padding:2px 5px; border:0; background:transparent; box-shadow:none; }
+.word-editor.collapsed .word-toolbar > :not(.word-zoom-controls) { display:none; }
+@media(max-width:600px) {
+  .word-editor { padding:9px; }
+  .word-toolbar { gap:5px; padding:7px; }
+  .word-toolbar button { min-width:40px; min-height:40px; }
+  .word-toolbar select { max-width:112px; }
+  .word-editor-heading p { max-width:27ch; font-size:12px; }
+  .word-editor-toggle { min-height:40px; }
 }

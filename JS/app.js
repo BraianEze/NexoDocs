@@ -9,6 +9,7 @@ import {
 } from "./converter.js";
 
 import { iniciarHerramientasPdf } from "./pdf-tools.js";
+import { iniciarPdfAWord } from "./pdf-to-word.js";
 
 /* =================================
    NAVEGACIÓN
@@ -18,6 +19,7 @@ const paginas = {
   inicio: "Inicio",
   herramientas: "Herramientas",
   convertidor: "Word a PDF",
+  pdfAWord: "PDF a Word",
   herramientaPdf: "Herramientas PDF",
   billetera: "Mi billetera",
   ajustes: "Personalización",
@@ -97,6 +99,8 @@ function configurarHerramientas() {
 
       if (herramienta.pagina === "convertidor") {
         irPagina("convertidor");
+      } else if (herramienta.pagina === "pdfAWord") {
+        irPagina("pdfAWord");
       } else {
         iniciarHerramientasPdf(herramienta.pagina);
         irPagina("herramientaPdf");
@@ -311,6 +315,7 @@ function iniciarAplicacion() {
   iniciarConvertidor();
 
   iniciarHerramientasPdf();
+  iniciarPdfAWord();
 
   console.log("NexoDocs iniciado correctamente.");
 
