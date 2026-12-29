@@ -746,7 +746,8 @@ footer {
 
 /* HERRAMIENTAS PDF LOCALES */
 .pdf-tool-panel { max-width: 900px; }
-.pdf-to-word-panel { max-width: 760px; }
+#pdfAWord { width:100%; min-width:0; }
+.pdf-to-word-panel { width:100%; max-width:1000px; margin-inline:auto; }
 .pdf-word-file-info { margin:14px 0 0; padding:12px; border-radius:10px; background:var(--bg); color:var(--text); overflow-wrap:anywhere; }
 .pdf-word-note { margin:14px 0 0; color:var(--muted); font-size:13px; line-height:1.55; }
 .pdf-word-editor { margin-top:18px; padding:16px; border:1px solid var(--border); border-radius:13px; background:var(--bg); }
@@ -754,6 +755,53 @@ footer {
 .pdf-word-editor label { display:block; margin:10px 0 7px; font-size:13px; font-weight:600; }
 .pdf-word-editor textarea { display:block; width:100%; min-height:220px; resize:vertical; padding:12px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); font:inherit; line-height:1.55; }
 .pdf-word-editor textarea:focus { outline:2px solid color-mix(in srgb,var(--primary) 40%,transparent); outline-offset:1px; }
+.pdf-word-file-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.pdf-word-preview { margin-top:18px; padding:14px; border:1px solid var(--border); border-radius:13px; background:var(--bg); }
+.pdf-word-preview[hidden], .pdf-word-file-actions[hidden] { display:none; }
+.pdf-word-preview-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.pdf-word-preview-heading h3 { margin:0 0 4px; font-size:16px; }
+.pdf-word-preview-heading p { margin:0; color:var(--muted); font-size:13px; }
+.pdf-word-page-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.pdf-word-range-control { display:grid; gap:6px; margin-top:14px; }
+.pdf-word-range-control > label { font-size:13px; font-weight:700; }
+.pdf-word-range-control > div { display:flex; gap:8px; min-width:0; }
+.pdf-word-range-control input { width:100%; min-width:0; padding:10px 12px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); }
+.pdf-word-range-control input:focus { outline:2px solid color-mix(in srgb,var(--primary) 40%,transparent); outline-offset:1px; }
+.pdf-word-range-control small { color:var(--muted); font-size:12px; line-height:1.45; }
+.pdf-word-page-viewer { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; margin-top:14px; }
+.pdf-word-canvas-wrap { display:flex; justify-content:center; min-width:0; max-height:65vh; overflow:auto; padding:10px; border:1px solid var(--border); border-radius:10px; background:#dfe4ec; }
+.pdf-word-canvas-wrap canvas { display:block; max-width:none; height:auto; background:white; box-shadow:0 2px 10px rgba(20,30,50,.16); }
+.pdf-word-page-viewer > .btn { min-width:42px; min-height:42px; padding:8px; }
+.pdf-word-page-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; color:var(--muted); font-size:13px; }
+.pdf-word-page-check { display:flex; align-items:center; gap:8px; color:var(--text); font-weight:600; cursor:pointer; }
+.pdf-word-page-check input { width:18px; height:18px; accent-color:var(--primary); }
+.pdf-word-zoom { display:flex; align-items:center; gap:7px; }
+.pdf-word-zoom .btn { min-width:36px; min-height:36px; padding:5px 10px; font-size:18px; }
+.pdf-word-zoom output { min-width:42px; text-align:center; color:var(--text); font-variant-numeric:tabular-nums; }
+.pdf-word-progress { display:block; width:100%; height:8px; margin-top:14px; accent-color:var(--primary); }
+.pdf-word-progress[hidden] { display:none; }
+@media(max-width:600px) {
+  .pdf-to-word-panel { max-width:none; padding:16px 14px; }
+  #pdfAWord .section-title { margin-top:22px; }
+  #pdfAWord .dropzone { padding:28px 12px; }
+  #pdfAWord .drop-icon { font-size:34px; margin-bottom:8px; }
+  #pdfAWord .pdf-word-file-actions .btn { min-height:44px; }
+  .pdf-word-preview { padding:11px; }
+  .pdf-word-preview-heading { flex-direction:column; }
+  .pdf-word-page-actions { width:100%; }
+  .pdf-word-page-actions .btn { flex:1 1 135px; min-height:42px; }
+  .pdf-word-range-control > div { align-items:stretch; }
+  .pdf-word-range-control > div .btn { flex:0 0 auto; min-height:42px; }
+  .pdf-word-page-viewer { gap:5px; }
+  .pdf-word-page-viewer > .btn { min-width:38px; min-height:40px; }
+  .pdf-word-canvas-wrap { max-height:56vh; padding:5px; }
+  .pdf-word-page-controls { align-items:flex-start; flex-wrap:wrap; }
+  .pdf-word-page-check { flex:1 1 100%; min-height:38px; }
+  .pdf-word-zoom { margin-left:auto; }
+  .pdf-word-editor { padding:12px; }
+  .pdf-word-editor textarea { min-height:190px; }
+  .pdf-word-file-actions .btn { flex:1 1 auto; }
+}
 .file-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:var(--bg); color:var(--muted); font-size:13px; }
 .file-summary-count { font-weight:600; color:var(--text); }
 .file-summary-size { text-align:right; }

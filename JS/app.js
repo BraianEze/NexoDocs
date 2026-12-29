@@ -9,7 +9,7 @@ import {
 } from "./converter.js";
 
 import { iniciarHerramientasPdf } from "./pdf-tools.js";
-import { iniciarPdfAWord } from "./pdf-to-word.js";
+import { iniciarPdfAWord, actualizarVisibilidadPdfAWord } from "./pdf-to-word.js";
 
 /* =================================
    NAVEGACIÓN
@@ -37,6 +37,9 @@ export function irPagina(id) {
   });
 
   destino.classList.add("active");
+  actualizarVisibilidadPdfAWord(id === "pdfAWord").catch(error => {
+    console.error("No se pudieron actualizar los recursos de PDF a Word:", error);
+  });
 
   document.getElementById("pageTitle").textContent =
     paginas[id] || id;

@@ -288,6 +288,35 @@
             </label>
             <input id="pdfWordFile" type="file" accept="application/pdf,.pdf" hidden>
             <p id="pdfWordFileInfo" class="pdf-word-file-info" hidden></p>
+            <div class="pdf-word-file-actions" id="pdfWordFileActions" hidden>
+              <button class="btn btn-light" id="pdfWordReplace" type="button">Cambiar archivo</button>
+              <button class="btn btn-light" id="pdfWordRemove" type="button">Quitar archivo</button>
+              <button class="btn btn-light" id="pdfWordRestoreDraft" type="button" hidden>Recuperar edición anterior</button>
+            </div>
+            <section class="pdf-word-preview" id="pdfWordPreview" hidden aria-label="Vista previa y selección de páginas">
+              <div class="pdf-word-preview-heading">
+                <div><h3>Vista previa y páginas</h3><p id="pdfWordPageSelectionSummary" aria-live="polite">Todas las páginas seleccionadas.</p></div>
+                <div class="pdf-word-page-actions">
+                  <button class="btn btn-light" id="pdfWordSelectAll" type="button">Seleccionar todas</button>
+                  <button class="btn btn-light" id="pdfWordSelectNone" type="button">Quitar selección</button>
+                </div>
+              </div>
+              <div class="pdf-word-range-control">
+                <label for="pdfWordPageRange">Elegir páginas</label>
+                <div><input id="pdfWordPageRange" type="text" placeholder="Ej.: 1-3, 6, 8-10" aria-describedby="pdfWordPageRangeHelp"><button class="btn btn-light" id="pdfWordApplyRange" type="button">Aplicar</button></div>
+                <small id="pdfWordPageRangeHelp">Usá números separados por comas y rangos con guion. Dejá vacío para incluir todas o escribí «ninguna» para vaciar la selección.</small>
+              </div>
+              <div class="pdf-word-page-viewer" id="pdfWordPageViewer" role="group" tabindex="0" aria-label="Vista previa. Usá las flechas para cambiar de página y más o menos para acercar o alejar.">
+                <button class="btn btn-light" id="pdfWordPrevPage" type="button" aria-label="Página anterior">←</button>
+                <div class="pdf-word-canvas-wrap"><canvas id="pdfWordCanvas" aria-label="Página PDF actual"></canvas></div>
+                <button class="btn btn-light" id="pdfWordNextPage" type="button" aria-label="Página siguiente">→</button>
+              </div>
+              <div class="pdf-word-page-controls">
+                <span id="pdfWordPageLabel" aria-live="polite">Página 1 de 1</span>
+                <label class="pdf-word-page-check"><input id="pdfWordIncludePage" type="checkbox" checked> Incluir esta página</label>
+                <div class="pdf-word-zoom"><button class="btn btn-light" id="pdfWordZoomOut" type="button" aria-label="Alejar vista previa">−</button><output id="pdfWordZoomValue">100%</output><button class="btn btn-light" id="pdfWordZoomIn" type="button" aria-label="Acercar vista previa">+</button></div>
+              </div>
+            </section>
             <div class="pdf-word-editor" id="pdfWordEditor" hidden>
               <div class="word-editor-heading">
                 <div><h3>Texto extraído</h3><p>Revisá y corregí el contenido antes de crear el DOCX.</p></div>
@@ -296,6 +325,7 @@
               <textarea id="pdfWordText" rows="14" spellcheck="true" placeholder="El texto extraído aparecerá aquí"></textarea>
             </div>
             <button class="btn full" id="pdfWordConvert" type="button" disabled>Convertir y descargar DOCX</button>
+            <progress id="pdfWordProgress" class="pdf-word-progress" max="100" value="0" hidden aria-label="Progreso de conversión"></progress>
             <p id="pdfWordStatus" class="pdf-status" aria-live="polite">Esperando un documento PDF.</p>
             <p class="pdf-word-note">NexoDocs puede extraer texto guardado en el PDF o intentar reconocerlo en páginas escaneadas mediante OCR. Las imágenes con texto pueden generar errores de reconocimiento; para evitar errores, recomendamos insertar esas imágenes manualmente en Word. El OCR puede tardar y variar según la calidad, orientación e idioma del escaneo. El diseño, las imágenes y las tablas no se reconstruyen fielmente.</p>
           </div>
