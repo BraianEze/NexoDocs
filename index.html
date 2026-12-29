@@ -180,6 +180,12 @@
               Convertí tus documentos DOCX a PDF.
             </p>
 
+            <ol class="tool-steps" aria-label="Pasos de Word a PDF">
+              <li><span>1</span><strong>Cargá el DOCX</strong></li>
+              <li><span>2</span><strong>Revisá o editá el documento</strong></li>
+              <li><span>3</span><strong>Descargá el PDF</strong></li>
+            </ol>
+
             <label class="dropzone" id="zona" for="archivo">
 
               <div class="drop-icon">☁️</div>
@@ -280,6 +286,11 @@
             <h2>PDF a Word</h2>
             <p>Extraé el texto del PDF y descargalo como documento DOCX editable.</p>
           </div>
+          <ol class="tool-steps" aria-label="Pasos de PDF a Word">
+            <li><span>1</span><strong>Cargá el PDF</strong></li>
+            <li><span>2</span><strong>Elegí páginas y revisá el texto</strong></li>
+            <li><span>3</span><strong>Descargá el DOCX</strong></li>
+          </ol>
           <div class="panel pdf-to-word-panel">
             <label class="dropzone" id="pdfWordDropzone" for="pdfWordFile">
               <div class="drop-icon">📄</div>
@@ -338,6 +349,11 @@
             <h2>PDF a Imagen</h2>
             <p>Convertí todas las páginas o elegí cuáles descargar como imágenes JPG.</p>
           </div>
+          <ol class="tool-steps" aria-label="Pasos de PDF a Imagen">
+            <li><span>1</span><strong>Cargá el PDF</strong></li>
+            <li><span>2</span><strong>Elegí páginas, formato y recorte</strong></li>
+            <li><span>3</span><strong>Descargá las imágenes</strong></li>
+          </ol>
           <div class="panel pdf-to-jpg-panel">
             <label class="dropzone" id="pdfJpgDropzone" for="pdfJpgFile">
               <div class="drop-icon">🌄</div>
@@ -394,6 +410,80 @@
           </div>
         </section>
 
+        <!-- EXCEL A PDF -->
+        <section class="page" id="excelAPdf">
+          <button class="back" data-page="herramientas">← Volver a herramientas</button>
+          <div class="section-title">
+            <h2>Excel a PDF</h2>
+            <p>Elegí varios libros y hojas, acomodá su presentación y descargalos en un solo PDF.</p>
+          </div>
+          <div class="panel excel-to-pdf-panel">
+            <ol class="tool-steps" aria-label="Pasos de Excel a PDF">
+              <li><span>1</span><strong>Cargá libros</strong></li>
+              <li><span>2</span><strong>Elegí hojas</strong></li>
+              <li><span>3</span><strong>Ordená y revisá</strong></li>
+              <li><span>4</span><strong>Ajustá si hace falta y descargá</strong></li>
+            </ol>
+            <label class="dropzone" id="excelDropzone" for="excelFile">
+              <div class="drop-icon">📊</div>
+              <strong>Cargá uno o más libros de Excel</strong>
+              <p>Formatos admitidos: XLSX, XLS, XLSM, XLSB y CSV.</p>
+            </label>
+            <input id="excelFile" type="file" multiple accept=".xlsx,.xls,.xlsm,.xlsb,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+            <section id="excelQueuePanel" class="excel-queue-panel" hidden aria-label="Libros seleccionados">
+              <div class="excel-queue-heading"><h3>Libros para combinar</h3><button class="btn btn-light" id="excelClearFiles" type="button">Quitar todos</button></div>
+              <div id="excelFileList" class="excel-file-list"></div>
+            </section>
+            <section id="excelWorkbookPanel" class="excel-workbook-panel" hidden>
+              <div class="excel-sheets-heading">
+                <div><h3>Hojas del libro</h3><p id="excelSelectionSummary" aria-live="polite"></p><p>Elegí un libro en la lista de arriba para ver y seleccionar sus hojas.</p></div>
+                <div class="excel-sheet-actions"><input id="excelSheetSearch" type="search" placeholder="Buscar hoja…" aria-label="Buscar hojas del libro"><button class="btn btn-light" id="excelSelectVisible" type="button">Seleccionar visibles</button><button class="btn btn-light" id="excelSelectAll" type="button">Seleccionar todas</button><button class="btn btn-light" id="excelSelectNone" type="button">Quitar selección</button></div>
+              </div>
+              <div id="excelSheetList" class="excel-sheet-list" aria-label="Hojas seleccionables para exportar"></div>
+              <section id="excelExportQueuePanel" class="excel-export-queue-panel" hidden aria-label="Orden de hojas en el PDF">
+                <div class="excel-queue-heading"><div><h3>Orden de las hojas en el PDF</h3><p>Podés intercalar hojas de distintos libros con las flechas.</p></div><span id="excelExportQueueCount" class="muted"></span></div>
+                <ol id="excelExportQueue" class="excel-export-queue"></ol>
+              </section>
+              <div class="excel-preview-heading"><label for="excelPreviewSheet">Muestra de datos · hoja</label><select id="excelPreviewSheet"></select></div>
+              <p class="excel-preview-note">Esta muestra enseña las primeras filas. Para revisar la paginación real, generá la vista previa de impresión.</p>
+              <div id="excelPreview" class="excel-preview" aria-live="polite"></div>
+              <details class="excel-layout-disclosure">
+                <summary>Ajustes de impresión (opcional)</summary>
+                <section class="excel-layout-editor" aria-label="Ajustes de impresión de la hoja">
+                <div class="excel-layout-heading"><h3>Configurá la hoja de muestra</h3><button class="btn btn-light" id="excelResetLayout" type="button">Restablecer</button></div>
+                <div class="excel-pdf-options">
+                  <label for="excelRange">Rango de celdas</label><input id="excelRange" type="text" placeholder="Toda la hoja · por ejemplo A1:H40">
+                  <label for="excelPageSize">Tamaño de página</label><select id="excelPageSize"><option value="a4">A4</option><option value="letter">Carta</option></select>
+                  <label for="excelOrientation">Orientación</label><select id="excelOrientation"><option value="auto">Automática</option><option value="portrait">Vertical</option><option value="landscape">Horizontal</option></select>
+                  <label for="excelMargins">Márgenes</label><select id="excelMargins"><option value="0">Sin márgenes · 0 mm</option><option value="5">Estrechos · 5 mm</option><option value="10">Normales · 10 mm</option><option value="15">Amplios · 15 mm</option></select>
+                  <label for="excelFontSize">Tamaño de texto</label><input id="excelFontSize" type="range" min="6" max="12" step="1" value="8"><small>Menos de 7 pt puede ser difícil de leer; el ajuste automático evita reducirlo por debajo de ese valor.</small>
+                  <label for="excelRowsPerPage">Filas por página</label><input id="excelRowsPerPage" type="number" min="0" max="500" step="1" value="0"><small>0 usa paginación automática.</small>
+                  <label for="excelBreakRows">Saltos antes de filas</label><input id="excelBreakRows" type="text" placeholder="Por ejemplo: 25, 50"><small>Indicá números de fila separados por coma, según la hoja original.</small>
+                </div>
+                <div class="excel-layout-toggles">
+                  <label><input id="excelIncludeTitle" type="checkbox"> Incluir título de hoja y nombre del libro</label>
+                  <label><input id="excelUseHeader" type="checkbox" checked> Usar la primera fila con datos como encabezado</label>
+                  <label><input id="excelFitWidth" type="checkbox" checked> Ajustar columnas al ancho de página</label>
+                  <label><input id="excelWrapText" type="checkbox" checked> Ajustar texto dentro de las celdas</label>
+                  <label><input id="excelRepeatHeader" type="checkbox" checked> Repetir la primera fila como encabezado</label>
+                  <label><input id="excelGridlines" type="checkbox" checked> Mostrar cuadrícula</label>
+                  <label><input id="excelPageNumbers" type="checkbox"> Numerar páginas</label>
+                </div>
+                <p class="excel-layout-help">Si ajustar todas las columnas reduce el texto por debajo de un tamaño legible, las columnas se repartirán automáticamente en páginas horizontales.</p>
+                <div class="excel-column-editor"><div class="excel-layout-heading"><h4>Ancho de columnas</h4><button class="btn btn-light" id="excelResetColumns" type="button">Usar ancho automático</button></div><p>Podés ajustar cada columna antes de exportar. Los cambios solo afectan el PDF.</p><div id="excelColumnWidths" class="excel-column-widths"></div></div>
+                </section>
+              </details>
+            </section>
+            <button class="btn btn-light excel-cancel" id="excelCancel" type="button" hidden>Cancelar exportación</button>
+            <button class="btn btn-light full" id="excelPreviewPdfButton" type="button" disabled>Generar vista previa de impresión</button>
+            <button class="btn full" id="excelConvert" type="button" disabled>Convertir y descargar PDF</button>
+            <progress id="excelProgress" class="pdf-word-progress" max="100" value="0" hidden aria-label="Progreso de conversión"></progress>
+            <p id="excelStatus" class="pdf-status" aria-live="polite">Esperando un libro de Excel.</p>
+            <section id="excelPdfPreviewPanel" class="excel-pdf-preview-panel" hidden><h3>Vista previa de impresión completa</h3><p>Esta vista refleja la paginación y los ajustes del PDF que se descargará.</p><iframe id="excelPdfPreview" title="Vista previa completa del PDF combinado"></iframe></section>
+            <p class="pdf-word-note">Se exportan los valores en tablas configurables. Se omiten filas y columnas vacías; gráficos, imágenes, formato condicional, macros y estilos complejos no se reproducen. Las fórmulas no se recalculan: se usan los resultados guardados. Los libros extensos pueden tardar y usar bastante memoria. Todo se procesa localmente y no se almacena en NexoDocs.</p>
+          </div>
+        </section>
+
         <!-- HERRAMIENTAS PDF LOCALES -->
         <section class="page" id="herramientaPdf">
           <button class="back" data-page="herramientas">← Volver a herramientas</button>
@@ -401,6 +491,7 @@
             <h2 id="pdfToolTitle">Herramienta PDF</h2>
             <p id="pdfToolDescription">Procesamiento local en tu dispositivo.</p>
           </div>
+          <ol id="pdfToolSteps" class="tool-steps" aria-label="Pasos de la herramienta"></ol>
 
           <div class="panel pdf-tool-panel">
             <label class="dropzone" id="pdfDropzone" for="pdfFiles">

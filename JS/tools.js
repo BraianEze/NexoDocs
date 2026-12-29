@@ -40,9 +40,10 @@ export const herramientas = [
     id: "excel",
     icon: "📊",
     nombre: "Excel a PDF",
-    descripcion: "Convertí hojas de cálculo.",
-    creditos: 1,
-    activo: false
+    descripcion: "Exportá las hojas de un libro de Excel a PDF.",
+    creditos: 0,
+    activo: true,
+    pagina: "excelAPdf"
   },
   {
     id: "powerpoint",

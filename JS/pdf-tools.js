@@ -1,5 +1,5 @@
 const state = {
-  mode: "jpgpdf", files: [], busy: false, loadingPages: false, renderDocs: new Map(), previewFile: null, previewPage: 1, selectedImage: 0, selected: new Set(), settings: new Map(),
+  mode: "jpgpdf", files: [], busy: false, completed: false, loadingPages: false, renderDocs: new Map(), previewFile: null, previewPage: 1, selectedImage: 0, selected: new Set(), settings: new Map(),
   customPages: false, pageOrder: [], pageOrderInitialized: false, hiddenPages: new Set(), pageHistory: [],
   pageOptions: { pageSize: "a4", orientation: "auto", margins: { top: 10, right: 10, bottom: 10, left: 10 }, fit: "contain", background: "#ffffff", perPage: "1", filename: "NexoDocs-imagenes" }
 };
@@ -20,8 +20,23 @@ function formatTotalSize(bytes) {
 }
 function setStatus(message, type = "") { el.status.textContent = message; el.status.className = `pdf-status ${type}`.trim(); }
 function getConfig(mode) {
-  if (mode === "jpgpdf") return { title: "Imágenes a PDF", description: "Visualizá, editá y ordená tus imágenes antes de crear el PDF.", accept: "image/jpeg,image/png,.jpg,.jpeg,.png", multiple: true, processLabel: "Crear y descargar PDF", empty: "Seleccioná imágenes JPG o PNG" };
-  return { title: "Unir PDF", description: "Agregá tus PDF y unilos. Si necesitás elegir páginas específicas, usá la opción personalizada.", accept: "application/pdf,.pdf", multiple: true, processLabel: "Unir y descargar PDF", empty: "Seleccioná dos o más archivos PDF" };
+  if (mode === "jpgpdf") return { title: "Imágenes a PDF", description: "Visualizá, editá y ordená tus imágenes antes de crear el PDF.", accept: "image/jpeg,image/png,.jpg,.jpeg,.png", multiple: true, processLabel: "Crear y descargar PDF", empty: "Seleccioná imágenes JPG o PNG", steps: ["Agregá imágenes", "Ordená y editá", "Creá el PDF"] };
+  return { title: "Unir PDF", description: "Agregá tus PDF y unilos. Si necesitás elegir páginas específicas, usá la opción personalizada.", accept: "application/pdf,.pdf", multiple: true, processLabel: "Unir y descargar PDF", empty: "Seleccioná dos o más archivos PDF", steps: ["Agregá archivos PDF", "Ordená o elegí páginas", "Uní y descargá"] };
+}
+function renderWorkflowSteps() {
+  if (!el.steps) return;
+  const config = getConfig(state.mode);
+  el.steps.replaceChildren();
+  const readyForStepTwo = state.mode === "unir" ? state.files.length >= 2 || state.customPages : state.files.length > 0;
+  const activeIndex = state.completed ? -1 : state.busy ? 2 : readyForStepTwo ? 1 : 0;
+  config.steps.forEach((text, index) => {
+    const item = document.createElement("li");
+    item.className = state.completed || index < activeIndex ? "is-complete" : index === activeIndex ? "is-current" : "";
+    if (index === activeIndex) item.setAttribute("aria-current", "step");
+    const number = document.createElement("span"); number.textContent = String(index + 1);
+    const label = document.createElement("strong"); label.textContent = text;
+    item.append(number, label); el.steps.append(item);
+  });
 }
 function moveFile(index, target) {
   if (target < 0 || target >= state.files.length || index === target) return;
@@ -80,6 +95,7 @@ function updateList() {
     if (state.files.length === 1 && !state.customPages) setStatus("Agregá al menos otro PDF para poder unirlos, o personalizá las páginas.");
   }
   if (state.mode === "jpgpdf") { updateSelectionToolbar(); renderEditor(); }
+  renderWorkflowSteps();
 }
 function updateFileSummary() {
   if (!el.summaryCount || !el.summarySize) return;
@@ -94,6 +110,7 @@ function updateSelectionToolbar() {
   el.selectionCount.textContent = `${state.selected.size} seleccionada(s)`;
 }
 function removeFiles(files) {
+  state.completed = false;
   const keys = new Set(files.map(fileKey)); state.files = state.files.filter(file => !keys.has(fileKey(file)));
   keys.forEach(key => { state.selected.delete(key); state.renderDocs.delete(key); });
   state.pageOrder = state.pageOrder.filter(item => !keys.has(item.key));
@@ -108,6 +125,7 @@ async function addFiles(fileList) {
   const valid = incoming.filter(validateFile); const invalidCount = incoming.length - valid.length;
   const existing = new Set(state.files.map(fileKey));
   const added = valid.filter(file => !existing.has(fileKey(file)));
+  if (added.length) state.completed = false;
   state.files.push(...added);
   el.input.value = "";
   updateList();
@@ -514,20 +532,20 @@ async function processFiles() {
   if (state.busy || !state.files.length) return;
   if (state.mode === "unir" && state.files.length < 2 && !state.customPages) { setStatus("Agregá al menos dos archivos PDF para unirlos.", "error"); return; }
   if (!window.PDFLib?.PDFDocument) { setStatus("No se pudo cargar pdf-lib. Revisá tu conexión e intentá nuevamente.", "error"); return; }
-  state.busy = true; updateList(); el.process.textContent = "Procesando…";
-  try { if (state.mode === "jpgpdf") await imagesToPdf(); else await mergePdfs(); setStatus("✓ Operación completada. El archivo se descargó en tu dispositivo.", "success"); }
+  state.busy = true; state.completed = false; updateList(); el.process.textContent = "Procesando…";
+  try { if (state.mode === "jpgpdf") await imagesToPdf(); else await mergePdfs(); state.completed = true; setStatus("✓ Operación completada. El archivo se descargó en tu dispositivo.", "success"); }
   catch (error) { console.error("Error en herramienta PDF:", error); setStatus(`No se pudo procesar el archivo. Verificá que no esté dañado o protegido. (${error?.message || "Error desconocido"})`, "error"); }
   finally { state.busy = false; updateList(); }
 }
 function setMode(mode) {
-  state.mode = mode === "unir" ? "unir" : "jpgpdf"; state.files = []; state.renderDocs.clear(); state.previewFile = null; if (el.mergeModal) el.mergeModal.hidden = true; state.loadingPages = false; state.selectedImage = 0; state.selected.clear(); state.customPages = false; state.pageOrder = []; state.pageOrderInitialized = false; state.hiddenPages = new Set(); state.pageHistory = [];
+  state.mode = mode === "unir" ? "unir" : "jpgpdf"; state.files = []; state.completed = false; state.renderDocs.clear(); state.previewFile = null; if (el.mergeModal) el.mergeModal.hidden = true; state.loadingPages = false; state.selectedImage = 0; state.selected.clear(); state.customPages = false; state.pageOrder = []; state.pageOrderInitialized = false; state.hiddenPages = new Set(); state.pageHistory = [];
   const config = getConfig(state.mode); el.title.textContent = config.title; el.description.textContent = config.description; el.dropTitle.textContent = config.empty; el.dropHint.textContent = "O arrastrá tus archivos hasta acá."; el.input.accept = config.accept; el.input.multiple = config.multiple;
   if (el.editor) el.editor.hidden = state.mode !== "jpgpdf"; const orderHelp = byId("pdfOrderHelp"); if (orderHelp) orderHelp.hidden = state.mode !== "unir"; setStatus("Tus archivos se procesan localmente en este dispositivo."); updateList();
 }
 export function iniciarHerramientasPdf(mode) {
   if (!el.input) {
     el.input = byId("pdfFiles"); el.zone = byId("pdfDropzone"); el.title = byId("pdfToolTitle"); el.description = byId("pdfToolDescription"); el.dropTitle = byId("pdfDropTitle"); el.dropHint = byId("pdfDropHint"); el.count = byId("pdfFileCount"); el.list = byId("pdfFileList"); el.clear = byId("pdfClear"); el.process = byId("pdfProcess"); el.status = byId("pdfStatus"); el.summaryCount = byId("pdfSummaryCount"); el.summarySize = byId("pdfSummarySize");
-    el.customToggle = byId("pdfCustomToggle"); el.customPanel = byId("pdfCustomPanel"); el.customPageGrid = byId("pdfCustomPageGrid"); el.pageQueue = byId("pdfPageQueue"); el.pageQueueCount = byId("pdfPageQueueCount");
+    el.steps = byId("pdfToolSteps"); el.customToggle = byId("pdfCustomToggle"); el.customPanel = byId("pdfCustomPanel"); el.customPageGrid = byId("pdfCustomPageGrid"); el.pageQueue = byId("pdfPageQueue"); el.pageQueueCount = byId("pdfPageQueueCount");
     el.pageSelectAll = byId("pdfSelectAllPages"); el.pageClearSelection = byId("pdfClearPageSelection"); el.pageDelete = byId("pdfDeleteUnselectedPages"); el.pageUndo = byId("pdfUndoPageChange");
     el.customToggle?.addEventListener("click", toggleCustomPages);
     el.pageSelectAll?.addEventListener("click", selectAllPages);
@@ -535,7 +553,7 @@ export function iniciarHerramientasPdf(mode) {
     el.pageDelete?.addEventListener("click", deleteUnselectedPages);
     el.pageUndo?.addEventListener("click", undoPageChange);
     ensureMergeModal(); ensureEditor(); el.input.addEventListener("change", () => addFiles(el.input.files));
-    el.clear.addEventListener("click", () => { state.files = []; state.renderDocs.clear(); state.previewFile = null; state.selected.clear(); state.selectedImage = 0; state.pageOrder = []; state.pageOrderInitialized = false; state.hiddenPages = new Set(); state.pageHistory = []; updateList(); setStatus("Selección vaciada."); }); el.process.addEventListener("click", processFiles);
+    el.clear.addEventListener("click", () => { state.files = []; state.completed = false; state.renderDocs.clear(); state.previewFile = null; state.selected.clear(); state.selectedImage = 0; state.pageOrder = []; state.pageOrderInitialized = false; state.hiddenPages = new Set(); state.pageHistory = []; updateList(); setStatus("Selección vaciada."); }); el.process.addEventListener("click", processFiles);
     ["dragenter", "dragover"].forEach(type => el.zone.addEventListener(type, event => { event.preventDefault(); event.stopPropagation(); el.zone.classList.add("dragging"); }));
     ["dragleave", "drop"].forEach(type => el.zone.addEventListener(type, event => { event.preventDefault(); event.stopPropagation(); el.zone.classList.remove("dragging"); })); el.zone.addEventListener("drop", event => addFiles(event.dataTransfer.files));
   }
