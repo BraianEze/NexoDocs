@@ -484,6 +484,69 @@
           </div>
         </section>
 
+        <!-- POWERPOINT A PDF -->
+        <section class="page" id="powerpointAPdf">
+          <button class="back" data-page="herramientas">← Volver a herramientas</button>
+          <div class="section-title">
+            <h2>PowerPoint a PDF</h2>
+            <p>Elegí las diapositivas, revisá la presentación y descargá un PDF.</p>
+          </div>
+          <div class="panel powerpoint-to-pdf-panel">
+            <ol id="pptxSteps" class="tool-steps" aria-label="Pasos de PowerPoint a PDF"></ol>
+            <label class="dropzone" id="pptxDropzone" for="pptxFile">
+              <div class="drop-icon">📽️</div>
+              <strong>Agregá una o varias presentaciones .pptx</strong>
+              <p>Podés sumar archivos en distintos lotes y ordenarlos antes de exportar.</p>
+            </label>
+            <input id="pptxFile" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple hidden>
+            <p id="pptxFileInfo" class="pdf-word-file-info" hidden></p>
+            <div id="pptxFileActions" class="pdf-word-file-actions" hidden>
+              <button class="btn btn-light" id="pptxReplace" type="button">Agregar más presentaciones</button>
+              <button class="btn btn-light" id="pptxRemove" type="button">Quitar todas</button>
+            </div>
+            <div id="pptxQueue" class="pptx-queue" aria-label="Orden de las presentaciones"></div>
+            <section id="pptxWorkspace" class="pptx-workspace" hidden>
+              <div class="pptx-preview-heading">
+                <span class="pptx-preview-label">Vista previa</span>
+                <div class="pptx-slide-navigation" aria-label="Navegación entre diapositivas">
+                  <button class="btn btn-light" id="pptxPreviousSlide" type="button" aria-label="Diapositiva anterior">← Anterior</button>
+                  <output id="pptxSlidePosition" aria-live="polite">Diapositiva 1 de 1</output>
+                  <button class="btn btn-light" id="pptxNextSlide" type="button" aria-label="Diapositiva siguiente">Siguiente →</button>
+                </div>
+              </div>
+              <div id="pptxSlidePreview" class="pptx-slide-preview" aria-live="polite"></div>
+              <details class="pptx-slide-selector">
+                <summary><span id="pptxSlideSelectorTitle">Elegir diapositivas</span><small id="pptxSelectionSummary" aria-live="polite"></small></summary>
+                <div class="pptx-slide-heading">
+                  <p>Marcá las que querés incluir. Tocá el nombre para ver esa diapositiva.</p>
+                  <div class="pptx-slide-actions"><button class="btn btn-light" id="pptxShowAllSlides" type="button" hidden>Ver todas</button><button class="btn btn-light" id="pptxSelectAll" type="button">Seleccionar todas</button><button class="btn btn-light" id="pptxSelectNone" type="button">Quitar selección</button></div>
+                </div>
+                <div id="pptxSlideList" class="pptx-slide-list" aria-label="Elegí una diapositiva para verla y marcá cuáles incluir"></div>
+              </details>
+              <details class="pptx-options-disclosure">
+                <summary>Opciones del PDF (opcional)</summary>
+                <div class="pptx-options-grid">
+                  <label for="pptxPageSize">Tamaño de página</label>
+                  <select id="pptxPageSize"><option value="original">Proporción original</option><option value="a4">A4</option><option value="letter">Carta</option></select>
+                  <label for="pptxOrientation">Orientación</label>
+                  <select id="pptxOrientation"><option value="auto">Automática</option><option value="landscape">Horizontal</option><option value="portrait">Vertical</option></select>
+                  <label for="pptxMargins">Márgenes</label>
+                  <select id="pptxMargins"><option value="0">Sin márgenes · 0 mm</option><option value="5">Estrechos · 5 mm</option><option value="10">Normales · 10 mm</option></select>
+                  <label for="pptxQuality">Resolución</label>
+                  <select id="pptxQuality"><option value="1.25">Estándar · recomendado</option><option value="1.6">Alta · archivo más pesado</option></select>
+                  <label class="pptx-toggle"><input id="pptxPageNumbers" type="checkbox"> Incluir números de página</label>
+                </div>
+                <p class="pptx-quality-help">La resolución alta puede generar un PDF más grande y consumir más memoria durante la conversión.</p>
+              </details>
+            </section>
+            <button class="btn btn-light full" id="pptxCancel" type="button" hidden>Cancelar conversión</button>
+            <button class="btn full" id="pptxConvert" type="button" disabled>Convertir y descargar PDF</button>
+            <progress id="pptxProgress" class="pdf-word-progress" max="100" value="0" hidden aria-label="Progreso de conversión"></progress>
+            <p id="pptxStatus" class="pdf-status" aria-live="polite">Agregá una o más presentaciones de PowerPoint.</p>
+            <p class="pdf-word-note">Se pueden representar textos, imágenes, formas, tablas y algunos gráficos. Animaciones, transiciones, SmartArt, audio, video, objetos 3D y otras funciones avanzadas pueden omitirse o verse diferentes. Las fuentes dependen de las disponibles en el dispositivo. El PDF se genera como una imagen por diapositiva, por lo que el texto no se podrá seleccionar ni buscar. Solo se admiten archivos .pptx; el procesamiento es local y no se almacenan las presentaciones.</p>
+          </div>
+        </section>
+
         <!-- HERRAMIENTAS PDF LOCALES -->
         <section class="page" id="herramientaPdf">
           <button class="back" data-page="herramientas">← Volver a herramientas</button>

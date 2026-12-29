@@ -12,6 +12,7 @@ import { iniciarHerramientasPdf } from "./pdf-tools.js";
 import { iniciarPdfAWord, actualizarVisibilidadPdfAWord } from "./pdf-to-word.js";
 import { iniciarPdfAJpg, actualizarVisibilidadPdfAJpg } from "./pdf-to-jpg.js";
 import { iniciarExcelAPdf } from "./excel-to-pdf.js";
+import { iniciarPowerPointAPdf } from "./powerpoint-to-pdf.js";
 
 /* =================================
    NAVEGACIÓN
@@ -24,6 +25,7 @@ const paginas = {
   pdfAWord: "PDF a Word",
   pdfAJpg: "PDF a Imagen",
   excelAPdf: "Excel a PDF",
+  powerpointAPdf: "PowerPoint a PDF",
   herramientaPdf: "Herramientas PDF",
   billetera: "Mi billetera",
   ajustes: "Personalización",
@@ -115,6 +117,8 @@ function configurarHerramientas() {
         irPagina("pdfAJpg");
       } else if (herramienta.pagina === "excelAPdf") {
         irPagina("excelAPdf");
+      } else if (herramienta.pagina === "powerpointAPdf") {
+        irPagina("powerpointAPdf");
       } else {
         iniciarHerramientasPdf(herramienta.pagina);
         irPagina("herramientaPdf");
@@ -332,6 +336,7 @@ function iniciarAplicacion() {
   iniciarPdfAWord();
   iniciarPdfAJpg();
   iniciarExcelAPdf();
+  iniciarPowerPointAPdf();
 
   console.log("NexoDocs iniciado correctamente.");
 

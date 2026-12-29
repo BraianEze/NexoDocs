@@ -49,9 +49,10 @@ export const herramientas = [
     id: "powerpoint",
     icon: "📽️",
     nombre: "PowerPoint a PDF",
-    descripcion: "Convertí presentaciones.",
+    descripcion: "Revisá y exportá diapositivas de PowerPoint a PDF.",
     creditos: 1,
-    activo: false
+    activo: true,
+    pagina: "powerpointAPdf"
   },
   {
     id: "unir",
